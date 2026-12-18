@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nicole Misaalefua | Cybersecurity Portfolio</title>
+<meta name="description" content="Aspiring cybersecurity analyst building hands-on experience in log analysis, incident response and network security.">
+<style>
+:root{--bg:#02030c;--panel:#0b1020;--neon:#00f53d;--text:#fff;--muted:#b8c2d6;--line:#1c2a22}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 Arial,Helvetica,sans-serif}
+a{color:var(--neon)}
+a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0;gap:16px;flex-wrap:wrap}
+.brand{font-size:1.5rem;font-weight:800;color:var(--neon);text-decoration:none}
+nav ul{list-style:none;display:flex;gap:28px;margin:0;padding:0}
+nav ul a{color:var(--text);text-decoration:none;font-weight:600}
+nav ul a:hover{color:var(--neon)}
+.pill{display:inline-block;padding:9px 24px;border:2px solid var(--neon);border-radius:30px;color:var(--neon);font-weight:700;text-decoration:none}
+.pill:hover,.pill.solid{background:var(--neon);color:var(--bg)}
+.pill.solid:hover{background:#fff;border-color:#fff}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:center;padding:56px 0 80px}
+.hero h2{font-size:2rem;margin:0 0 28px}
+.hero h1{font-size:clamp(2rem,4.4vw,3rem);margin:0 0 16px;line-height:1.2;min-height:2.4em}
+.typed{color:var(--neon)}
+.cursor{display:inline-block;width:3px;height:1em;background:var(--neon);margin-left:3px;vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero p{color:var(--muted);max-width:34em;margin:0 0 26px}
+.icons{display:flex;gap:14px;margin-bottom:26px}
+.icons a{width:42px;height:42px;border:2px solid var(--neon);border-radius:50%;display:grid;place-items:center;color:var(--neon)}
+.icons a:hover{background:var(--neon);color:var(--bg)}
+.icons svg{width:20px;height:20px;fill:currentColor}
+.photo{position:relative;width:min(340px,80vw);aspect-ratio:1;margin:0 auto;border:3px solid var(--neon);border-radius:58% 42% 55% 45%/48% 56% 44% 52%;overflow:hidden;background:var(--panel);display:grid;place-items:center;font-size:5rem;font-weight:800;color:var(--neon);box-shadow:0 0 28px rgba(0,245,61,.25)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+section{padding:64px 0;border-top:1px solid var(--line)}
+section h2.t{font-size:2rem;margin:0 0 24px}
+section h2.t span{color:var(--neon)}
+.about p{max-width:42em;margin:0 0 14px;color:var(--muted)}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.box h3{margin:0 0 10px;color:var(--neon);font-size:1.1rem}
+.box ul{margin:0;padding-left:20px;color:var(--muted)}
+.proj{display:grid;gap:20px}
+.proj .box{border-left:4px solid var(--neon)}
+.proj h3{color:var(--text);font-size:1.25rem}
+.proj p{margin:0 0 12px;color:var(--muted)}
+.log{background:#000;border:1px solid var(--line);border-radius:10px;padding:14px;margin:0 0 14px;font:13.5px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto}
+.log table{border-collapse:collapse;width:100%;min-width:430px}
+.log td{padding:5px 12px 5px 0;color:#cfe9d6;vertical-align:top}
+.log .t{color:#7d9a86;white-space:nowrap}
+.log .lock td{color:#ff8f86;font-weight:700}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.95rem;text-align:center}
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:-1;opacity:.3;pointer-events:none}
+@media(max-width:820px){.hero{grid-template-columns:1fr;padding:32px 0 56px}.photo{order:-1}}
+</style>
+</head>
+<body>
+<canvas id="rain" aria-hidden="true"></canvas>
+<div class="wrap">
+<nav>
+<a class="brand" href="#home">Nicole Misaalefua</a>
+<ul><li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#projects">Portfolio</a></li></ul>
+<a class="pill" href="#contact">Contact</a>
+</nav>
+
+<div class="hero" id="home">
+<div>
+<h2>Welcome</h2>
+<h1>I'm a <span class="typed" id="typed">Cybersecurity Analyst in training</span><span class="cursor" aria-hidden="true"></span></h1>
+<p>I investigate security events, document what I find, and publish the evidence. Explore my labs and write-ups.</p>
+<div class="icons">
+<!-- Replace the # in the LinkedIn link with your profile URL -->
+<a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9.75h4v11H3v-11zm7 0h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v5.36h-4v-4.75c0-1.13-.02-2.59-1.58-2.59-1.58 0-1.82 1.23-1.82 2.5v4.84h-4v-11z"/></svg></a>
+<a href="https://github.com/mis-nicole" aria-label="GitHub"><svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+</div>
+<!-- Replace # with your resume PDF file name, e.g. resume.pdf -->
+<a class="pill solid" href="#">Resume</a>
+</div>
+<div class="photo">NM<img src="profile.jpg" alt="Nicole Misaalefua" onerror="this.remove()"></div>
+</div>
+</div>
+
+<section id="about" class="about"><div class="wrap">
+<h2 class="t">About <span>Me</span></h2>
+<p>I spent 8+ years in administrative and property management work, handling records, work orders, vendors and high-volume ticket queues. I'm now changing careers into cybersecurity.</p>
+<p>I'm completing the Google Cybersecurity Professional Certificate through Merit America and building practical skills in log analysis, incident response, network security, Linux and SQL. I'm targeting SOC Analyst, IAM Analyst, Risk Analyst and IT Security Analyst roles, and working toward CompTIA Security+ and Network+.</p>
+</div></section>
+
+<section id="skills"><div class="wrap">
+<h2 class="t">My <span>Skills</span></h2>
+<div class="skills">
+<div class="box"><h3>Tools</h3><ul><li>Splunk</li><li>Wireshark</li><li>tcpdump</li><li>Nmap</li><li>Suricata</li><li>Linux and Windows</li></ul></div>
+<div class="box"><h3>Languages</h3><ul><li>SQL (BigQuery, MySQL)</li><li>Python</li></ul></div>
+<div class="box"><h3>Practices</h3><ul><li>NIST frameworks</li><li>Log analysis</li><li>Vulnerability assessment</li><li>Incident response</li></ul></div>
+<div class="box"><h3>Platforms</h3><ul><li>Google Workspace</li><li>Microsoft Suite</li><li>Slack</li></ul></div>
+</div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+<h2 class="t">My <span>Portfolio</span></h2>
+<div class="proj">
+<div class="box">
+<h3>Failed Login Investigation</h3>
+<div class="log" role="img" aria-label="Security log from the investigation"><table>
+<tr><td class="t">10:49-10:57 PM</td><td>4625 x5</td><td>labtest, logon type 2, wrong password</td></tr>
+<tr><td class="t">10:59-11:06 PM</td><td>4625 x5</td><td>labtest, logon type 3, wrong password</td></tr>
+<tr class="lock"><td class="t">11:06:58 PM</td><td>4740</td><td>labtest locked out on 10th failure</td></tr>
+<tr><td class="t">11:10:51 PM</td><td>4624</td><td>sign-in succeeded after unlock</td></tr>
+</table></div>
+<p>I generated and investigated 10 failed Windows sign-ins, an account lockout and a successful sign-in using Event Viewer and PowerShell.</p>
+<a href="https://github.com/mis-nicole/cybersecurity-portfolio/tree/main/01-failed-login-investigation">Read the write-up on GitHub</a>
+</div>
+<div class="box">
+<h3>Incident Reports</h3>
+<p>Three write-ups from the Google Cybersecurity program: an ICMP flood mapped to NIST CSF, a DNS failure with malware redirect and brute force, and a SYN flood.</p>
+<a href="https://sites.google.com/view/nicole-misaalefua/home">View on my Google Site</a>
+</div>
+<div class="box">
+<h3>TryHackMe Journal</h3>
+<p>Rooms completed in Linux, Wireshark, Windows forensics, log analysis and Splunk, with notes on what each taught me.</p>
+<a href="https://sites.google.com/view/nicole-misaalefua/home">View on my Google Site</a>
+</div>
+</div>
+</div></section>
+
+<section id="certs"><div class="wrap">
+<h2 class="t">Certificates</h2>
+<div class="cols">
+<div class="box"><h3>Completed (Google, via Coursera)</h3><ul><li>Foundations of Cybersecurity</li><li>Manage Security Risks</li><li>Connect and Protect: Networks and Network Security</li></ul></div>
+<div class="box"><h3>In progress</h3><ul><li>Google Cybersecurity Professional Certificate</li><li>CompTIA Security+</li><li>CompTIA Network+</li></ul></div>
+</div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+<h2 class="t">Contact <span>Me</span></h2>
+<p style="color:var(--muted)">I'm open to entry-level security roles. Reach me on <a href="#">LinkedIn</a> or see my work on <a href="https://github.com/mis-nicole">GitHub</a>.</p>
+</div></section>
+
+<footer>&copy; 2026 Nicole Misaalefua</footer>
+
+<script>
+(function(){
+var el=document.getElementById('typed');
+var words=['Cybersecurity Analyst in training','career changer from property management','hands-on lab builder'];
+if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=words[0];return;}
+var w=0,c=0,del=false;
+function tick(){
+var word=words[w];
+el.textContent=word.slice(0,c);
+if(!del&&c===word.length){del=true;return setTimeout(tick,1600);}
+if(del&&c===0){del=false;w=(w+1)%words.length;return setTimeout(tick,400);}
+c+=del?-1:1;
+setTimeout(tick,del?35:70);
+}
+el.textContent='';tick();
+})();
+</script>
+<script>
+(function(){
+var cv=document.getElementById('rain');
+if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){cv.style.display='none';return;}
+var ctx=cv.getContext('2d'),size=16,drops=[],timer;
+var chars='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+function resize(){cv.width=innerWidth;cv.height=innerHeight;drops=[];for(var i=0;i<Math.floor(cv.width/size);i++){drops.push(Math.random()*-50);}}
+function draw(){
+ctx.fillStyle='rgba(2,3,12,.08)';ctx.fillRect(0,0,cv.width,cv.height);
+ctx.fillStyle='#00f53d';ctx.font=size+'px monospace';
+for(var i=0;i<drops.length;i++){
+ctx.fillText(chars.charAt(Math.floor(Math.random()*chars.length)),i*size,drops[i]*size);
+if(drops[i]*size>cv.height&&Math.random()>0.975){drops[i]=0;}
+drops[i]++;
+}
+}
+function start(){timer=setInterval(draw,55);}
+resize();addEventListener('resize',resize);start();
+document.addEventListener('visibilitychange',function(){clearInterval(timer);if(!document.hidden){start();}});
+})();
+</script>
+</body>
+</html>
