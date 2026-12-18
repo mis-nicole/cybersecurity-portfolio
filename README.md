@@ -6,6 +6,8 @@ Hands-on cybersecurity projects, labs, and write-ups documenting my path to beco
 Hi, I'm Nicole! I'm building a career in cybersecurity after 8+ years in administrative and data management work. I'm learning through hands-on labs and structured training, and this repository is where I document what I build and what I learn along the way.
 
 Currently working toward: SOC Analyst, IAM Analyst, Risk Analyst, and IT Security Analyst roles
+## Labs
+- [01 - Failed Login Investigation](01-failed-login-investigation/README.md)
 
 ## What's Inside
 
