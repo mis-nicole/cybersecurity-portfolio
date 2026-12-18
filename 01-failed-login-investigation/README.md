@@ -6,7 +6,7 @@ Date: December 17, 2026
 Generate, detect and investigate repeated failed sign-ins on a Windows laptop using built-in logging, then document the findings like a SOC analyst.
 
 ## Tools
-Powershell (CLI): created: the test account, generated failed sign-ins, and queried event logs with `Get-WinEvent`
+- PowerShell (CLI): created the test account, generated failed sign-ins, and queried event logs with `Get-WinEvent`
 - Windows Event Viewer (GUI): filtered and reviewed Security log events
 
 ## Steps
@@ -37,7 +37,7 @@ Powershell (CLI): created: the test account, generated failed sign-ins, and quer
 ![Failed sign-ins queried in PowerShell](event-details.png)
 
 ## Analysis
-The log shows 10 failed sign-ins against a single account in about 18 minutes, using two different logon types, followed by an automatic lockout and then a successful
+The log shows 10 failed sign-ins against a single account in about 18 minutes, using two different logon types, followed by an automatic lockout and then a successful sign-in once the account was unlocked. In a real environment, repeated failures on one account with the same wrong-password status could indicate password guessing, and a success right after a burst of failures could mean the attacker eventually got in. Here it was my own authorized test, so no real threat was present. The lockout on the 10th failure stopped further guessing, which shows why account lockout policies matter.
 
 ## Severity
 **Low.** This was an authorized test on my own device with a temporary account.
